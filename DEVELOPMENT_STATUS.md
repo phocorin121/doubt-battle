@@ -19,12 +19,18 @@ feature/web-prototype-v1 に単一端末Web試作品を追加する段階。
 - デプロイ・外部端末での実操作確認
 
 ## テスト
-コードに単体テストを追加。**GitHub Actionsの実際の結果は実行後に確認して更新すること。** 未実行テストを「成功」と記載しない。
+GitHub Actions（修正後コミット dffa64cb0d426cde011e074e6e74852847f7b4ec）でゲームロジックの単体テスト **12件成功・0件失敗**、Web版の `npm run build` **成功** を確認。実際の複数人操作・実機ブラウザ・画像の組み込みは未検証。CI: https://github.com/phocorin121/doubt-battle/actions/runs/47384666729
 
 ## 次に行う作業
-GitHub Actionsの結果を確認し、失敗していれば修正する。次にスマホ画面でゲーム進行を確認する。
+実際のスマートフォン画面でゲーム進行を一通り確認し、カード画像を個別に組み込む。
 
 ## 引き継ぎ時
 1. README.md / CODEX_TASK.md / このファイルを読む
 2. branch、PR、CIの最新状態を確認
 3. 実装を壊さずテスト結果と残作業を更新
+
+## GitHub保存先
+- リポジトリ: https://github.com/phocorin121/doubt-battle
+- ブランチ: feature/web-prototype-v1
+- Draft PR: https://github.com/phocorin121/doubt-battle/pull/1
+- mainへのマージは未実施。承認後に対応
