@@ -46,7 +46,7 @@ export function judge(g:Game,truth:boolean):Game{
  const {from,to,claim,card}=g.pending,correct=(claim===card.kind)===truth,taker=correct?from:to;
  const piles=g.piles.map(p=>[...p]);piles[taker].push(card);
  const loser=piles[taker].filter(c=>c.kind===card.kind).length>=3?taker:null;
- return {...g,piles,stage:"reveal",loser,verdict:{correct,taker,actual:card.kind,claimed:claim,answeredTruth:truth}};
+ return {...g,piles,pending:null,stage:"reveal",loser,verdict:{correct,taker,actual:card.kind,claimed:claim,answeredTruth:truth}};
 }
 export function nextTurn(g:Game):Game{
  if(g.stage!=="reveal"||!g.verdict)return g;
