@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
       # package-lock.json is not committed yet, so npm ci cannot be used here.
       # Keep this aligned with the existing CI workflow until a lockfile is added.
       - run: npm install --no-audit --no-fund
