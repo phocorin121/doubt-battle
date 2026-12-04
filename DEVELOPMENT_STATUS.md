@@ -19,11 +19,17 @@ feature/web-prototype-v1 の単一端末Web試作品をGitHub Pagesで公開す�
 - 多言語対応、Android標準Sharesheet
 - 外部端末での実操作確認
 
+## 公開状況と既知の制約
+- GitHub Pages用ワークフローを `feature/web-prototype-v1` に追加済み。
+- 2026-12-05時点で、Pagesサイトの作成時にGitHubが `Resource not accessible by integration` を返している。これはゲームのビルド失敗ではなく、リポジトリ設定またはGitHub Pagesの利用権限による制約。
+- 所有者が GitHub のリポジトリ画面で **Settings → Pages → Build and deployment → Source: GitHub Actions** を有効にした後、Pagesワークフローを再実行する必要がある。非公開リポジトリでPagesを利用できないプランの場合は、リポジトリを公開するか、外部ホスティング（Cloudflare Pages / Netlify / Vercelなど）への接続が別途必要。
+- この制約のため公開URLの実機操作確認は未実施。URL候補は `https://phocorin121.github.io/doubt-battle/`。
+
 ## テスト
-GitHub Actions（修正後コミット dffa64cb0d426cde011e074e6e74852847f7b4ec）でゲームロジックの単体テスト **12件成功・0件失敗**、Web版の `npm run build` **成功** を確認。Pages用ワークフローでは同じテスト・ビルドを実行してから公開する。実際の複数人操作・実機ブラウザ・画像の組み込みは未検証。CI: https://github.com/phocorin121/doubt-battle/actions/runs/47384666729
+GitHub Actions（Pagesデプロイ試行コミット `0f932a0`）でゲームロジックの単体テスト **12件成功・0件失敗**、Web版の `npm run build` **成功** を確認。Pages用ワークフローも依存関係の取得・テスト・ビルドまでは成功し、Pagesサイト作成の権限不足で停止した。実際の複数人操作・実機ブラウザ・画像の組み込みは未検証。CI: https://github.com/phocorin121/doubt-battle/actions/runs/47387087061
 
 ## 次に行う作業
-GitHub Pagesデプロイの成功を確認し、公開URLでゲーム進行を一通り操作確認する。続いてカード画像を個別に組み込む。
+所有者がPagesを有効化した後にPagesワークフローを再実行し、公開URLでゲーム進行を一通り操作確認する。続いてカード画像を個別に組み込む。
 
 ## 引き継ぎ時
 1. README.md / CODEX_TASK.md / このファイルを読む
