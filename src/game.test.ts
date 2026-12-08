@@ -11,6 +11,10 @@ test("各キャラクター8枚、重複IDなし",()=>{
  const deck=makeDeck();assert.equal(new Set(deck.map(c=>c.id)).size,48);
  for(const c of CHARACTERS)assert.equal(deck.filter(x=>x.kind===c.id).length,8);
 });
+test("5人のとき多く配られるプレイヤーは固定されない",()=>{
+ const extra=(r:number)=>startGame(names(5),()=>r).hands.map((h,i)=>h.length===10?i:-1).filter(i=>i>=0);
+ assert.notDeepEqual(extra(0),extra(.99));
+});
 test("正解時は送り手が回収",()=>{
  let g=revealHand(startGame(names(3),()=>.42));const id=g.hands[g.turn][0].id,to=(g.turn+1)%3,kind=g.hands[g.turn][0].kind;
  g=judge(revealQuestion(submitCard(g,id,to,kind)),true);
@@ -47,4 +51,22 @@ test("回答の連打は二重適用されない",()=>{
 test("不正なカード、自己宛を拒否",()=>{
  const g=revealHand(startGame(names(3)));assert.throws(()=>submitCard(g,-1,(g.turn+1)%3,"hair"));
  assert.throws(()=>submitCard(g,g.hands[g.turn][0].id,g.turn,"hair"));
+});
+test("3〜6人の対戦を終了まで進めてもカードは重複・消失しない",()=>{
+ for(const n of [3,4,5,6]){
+  let seed=12345+n;
+  const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32;};
+  let g=startGame(names(n),rng), turns=0;
+  while(g.stage!=="finished"&&turns<48){
+   g=revealHand(g);
+   const card=g.hands[g.turn][0],to=(g.turn+1)%n;
+   assert.ok(card);
+   g=submitCard(g,card.id,to,CHARACTERS[turns%CHARACTERS.length].id);
+   assert.deepEqual(inventory(g),{count:48,unique:48});
+   g=judge(revealQuestion(g),turns%2===0);
+   assert.deepEqual(inventory(g),{count:48,unique:48});
+   g=nextTurn(g);turns++;
+  }
+  assert.equal(g.stage,"finished");
+ }
 });

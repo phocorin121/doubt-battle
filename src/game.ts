@@ -26,7 +26,8 @@ export function startGame(names:string[],rng:()=>number=Math.random):Game{
  if(names.length<3||names.length>6)throw Error("3〜6人で遊んでください");
  const players=names.map((n,i)=>n.trim().slice(0,16)||"プレイヤー"+(i+1));
  const hands=players.map(()=>[] as Card[]);
- shuffle(makeDeck(),rng).forEach((c,i)=>hands[i%players.length].push(c));
+ const dealingOrder=shuffle(players.map((_,i)=>i),rng);
+ shuffle(makeDeck(),rng).forEach((c,i)=>hands[dealingOrder[i%players.length]].push(c));
  return {players,hands,piles:players.map(()=>[]),stage:"handoff",turn:random(players.length,rng),pending:null,verdict:null,loser:null,draw:false,round:1};
 }
 export function revealHand(g:Game):Game{return g.stage==="handoff"?{...g,stage:"select"}:g;}
